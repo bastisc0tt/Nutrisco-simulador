@@ -1,0 +1,527 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav:#0A1F35;--teal:#0F6E56;--teal-l:#E1F5EE;--teal-m:#1D9E75;
+  --blue:#185FA5;--blue-l:#E6F1FB;--blue-m:#378ADD;
+  --gb:#F3F6F9;--gc:#FFFFFF;--gbr:#DDE4EE;
+  --g:#27500A;--gl:#EAF3DE;--y:#633806;--yl:#FAEEDA;--r:#791F1F;--rl:#FCEBEB;
+  --tx:var(--color-text-primary);--tm:var(--color-text-secondary);
+}
+.wrap{background:var(--gb);font-family:var(--font-sans);font-size:13px}
+.hdr{background:var(--nav);height:54px;display:flex;align-items:center;padding:0 18px;gap:14px;border-bottom:2px solid #0F6E56}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-ic{width:32px;height:32px;background:var(--teal-m);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-ic svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+.brand-name{color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.brand-sub{color:#5DCAA5;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.nav{display:flex;gap:2px;margin-left:16px}
+.ni{color:#94a3b8;font-size:11px;padding:5px 9px;border-radius:5px;cursor:pointer;transition:background .15s}
+.ni:hover,.ni.on{background:rgba(29,158,117,.2);color:#5DCAA5}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.dot-ok{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pu 2s infinite;display:inline-block}
+.sys-lbl{color:#94a3b8;font-size:11px;display:flex;align-items:center;gap:5px}
+.chip{background:rgba(29,158,117,.2);color:#5DCAA5;font-size:11px;padding:3px 9px;border-radius:10px}
+.htog{display:flex;border:0.5px solid rgba(29,158,117,.4);border-radius:6px;overflow:hidden}
+.htb{padding:4px 10px;font-size:11px;color:#5DCAA5;cursor:pointer;background:transparent}
+.htb.on{background:var(--teal-m);color:#fff}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.35}}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:13px;padding:13px}
+.left{display:flex;flex-direction:column;gap:11px;min-width:0}
+.right{display:flex;flex-direction:column;gap:11px;min-width:0}
+
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.mc{background:var(--gc);border:0.5px solid var(--gbr);border-radius:10px;padding:9px 11px}
+.ml{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.mv{font-size:21px;font-weight:500;line-height:1;color:var(--tx)}
+.mu{font-size:10px;color:var(--tm);margin-left:2px}
+.ms{font-size:10px;margin-top:4px}
+.badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:500}
+.bg{background:var(--gl);color:var(--g)}.by{background:var(--yl);color:var(--y)}.br{background:var(--rl);color:var(--r)}
+.bt{background:var(--teal-l);color:var(--teal)}
+
+.sec{background:var(--gc);border:0.5px solid var(--gbr);border-radius:10px;padding:11px 13px}
+.stit{font-size:12px;font-weight:500;color:var(--tx);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.stit svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;flex-shrink:0}
+
+.norma-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nz{border:0.5px solid var(--gbr);border-radius:8px;padding:9px 10px}
+.nz-name{font-size:11px;font-weight:500;color:var(--tx);margin-bottom:5px}
+.nz-row{display:flex;justify-content:space-between;font-size:10px;margin-bottom:2px}
+.nz-lbl{color:var(--tm)}.nz-val{font-weight:500;color:var(--tx)}
+.nz-bar{height:5px;background:var(--gbr);border-radius:3px;margin:5px 0 4px;overflow:hidden}
+.nz-fill{height:100%;border-radius:3px;transition:width .5s}
+.nz-st{font-size:10px;display:flex;align-items:center;gap:4px}
+.nz-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.charts-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+.cw{position:relative;width:100%;height:155px}
+
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:7px;font-size:10px;color:var(--tm)}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg-sq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.leg-ln{width:18px;height:2px;border-top:2px dashed #E24B4A;flex-shrink:0}
+
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+th{text-align:left;padding:5px 7px;color:var(--tm);font-weight:500;border-bottom:0.5px solid var(--gbr);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td{padding:5px 7px;color:var(--tx);border-bottom:0.5px solid var(--gbr);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--gb)}
+.bsm{padding:2px 7px;font-size:10px;border:0.5px solid var(--gbr);border-radius:4px;background:transparent;cursor:pointer;color:var(--tm)}
+.bsm:hover{background:var(--teal-l);color:var(--teal);border-color:var(--teal-m)}
+.bat{display:inline-block;width:22px;height:7px;background:var(--gbr);border-radius:2px;overflow:hidden;vertical-align:middle}
+.bf{height:100%;border-radius:2px}
+
+.gauge-w{display:flex;flex-direction:column;align-items:center;padding:4px 0 2px}
+.g-svg{width:140px;height:80px}
+.g-lbl{font-size:10px;text-align:center;margin-top:3px}
+.g-lim{font-size:10px;color:var(--tm);text-align:center;margin-top:2px}
+
+.nodes{display:flex;flex-direction:column;gap:5px}
+.nr{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:7px;background:var(--gb)}
+.ns{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ns.on{background:#4ade80;animation:pu 2s infinite}.ns.off{background:#f87171}
+.ni2{flex:1;min-width:0}
+.nn{font-size:11px;font-weight:500;color:var(--tx)}
+.nd{font-size:10px;color:var(--tm)}
+.ndb{font-size:12px;font-weight:500;margin-left:auto;flex-shrink:0}
+.sig{display:flex;align-items:flex-end;gap:1.5px;margin-left:5px}
+.sig span{width:3px;background:var(--gbr);border-radius:1px}
+.sig.s1 span:first-child{background:#4ade80}
+.sig.s2 span:nth-child(-n+2){background:#4ade80}
+.sig.s3 span{background:#4ade80}
+
+.flow{position:relative;height:40px;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.fdot{width:6px;height:6px;background:var(--teal-m);border-radius:50%;position:absolute;animation:fl 2.2s linear infinite;opacity:0}
+@keyframes fl{0%{left:4%;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:91%;opacity:0}}
+
+.alerts{display:flex;flex-direction:column;gap:5px;max-height:210px;overflow-y:auto}
+.ai{padding:7px 9px;border-radius:0 7px 7px 0;display:flex;flex-direction:column;gap:2px}
+.ai.cr{background:var(--rl);border-left:3px solid #E24B4A}
+.ai.wr{background:var(--yl);border-left:3px solid #EF9F27}
+.ai.ok{background:var(--gl);border-left:3px solid #639922}
+.at{font-size:11px;font-weight:500;color:var(--tx)}
+.atm{font-size:10px;color:var(--tm)}
+
+.pred{background:var(--gb);border-radius:7px;padding:8px 10px;margin-top:6px}
+.pred-t{font-size:10px;color:var(--tm);font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.norm-box{background:var(--gb);border-radius:7px;padding:8px 10px;font-size:10px;line-height:1.7;color:var(--tm);margin-top:5px}
+.norm-box strong{color:var(--tx)}
+.tab-bar{display:flex;gap:2px;margin-bottom:8px}
+.tab{padding:4px 10px;font-size:11px;border-radius:5px;cursor:pointer;color:var(--tm)}
+.tab.on{background:var(--teal-l);color:var(--teal);font-weight:500}
+</style>
+
+<h2 class="sr-only">Nutrisco — Sistema IoT de Monitoreo de Ruido industrial pesquero, adaptado a DS 38/2011.</h2>
+
+<div class="wrap">
+
+<div class="hdr">
+  <div class="brand">
+    <div class="brand-ic">
+      <svg viewBox="0 0 20 20"><path d="M3 11c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M3 11c1 1.5 2.5 2 4 2m6 0c-1 1.5-2.5 2-4 2"/><circle cx="10" cy="13" r="1.2"/><path d="M7 8.5c.5-.5 1.5-.8 3-.8s2.5.3 3 .8"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">Nutrisco</div>
+      <div class="brand-sub">Monitoreo acústico IoT</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <span class="ni on">Dashboard</span>
+    <span class="ni">Plantas</span>
+    <span class="ni">Sensores</span>
+    <span class="ni">Reportes</span>
+    <span class="ni">DS 38</span>
+  </nav>
+  <div class="hdr-r">
+    <div class="htog">
+      <div class="htb on" id="btn-d" onclick="setHorario('diurno')">Diurno 07–22h</div>
+      <div class="htb" id="btn-n" onclick="setHorario('nocturno')">Nocturno 22–07h</div>
+    </div>
+    <div class="sys-lbl"><div class="dot-ok"></div>Sistema online</div>
+    <div class="chip" id="sns-chip">9 sensores</div>
+  </div>
+</div>
+
+<div class="main">
+<div class="left">
+
+  <div class="metrics">
+    <div class="mc">
+      <div class="ml">Nivel actual</div>
+      <div><span class="mv" id="m-db">74</span><span class="mu">dB(A)</span></div>
+      <div class="ms"><span class="badge" id="m-st-badge">--</span></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Límite DS 38</div>
+      <div><span class="mv" id="m-lim">75</span><span class="mu">dB(A)</span></div>
+      <div class="ms" id="m-lim-sub" style="color:var(--tm)">zona industrial</div>
+    </div>
+    <div class="mc">
+      <div class="ml">Excedencias hoy</div>
+      <div><span class="mv" id="m-exc" style="color:#E24B4A">2</span></div>
+      <div class="ms"><span class="badge br">Infracciones</span></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Sensores activos</div>
+      <div><span class="mv" id="m-sns">9</span><span class="mu">/ 11</span></div>
+      <div class="ms"><span class="badge bt">2 sin señal</span></div>
+    </div>
+    <div class="mc">
+      <div class="ml">Alertas activas</div>
+      <div><span class="mv" id="m-alr" style="color:#E24B4A">3</span></div>
+      <div class="ms"><span class="badge br">Turno actual</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stit">
+      <svg viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M6 3v14M10 3v14M14 3v14"/></svg>
+      Cumplimiento DS 38/2011 — áreas de planta Nutrisco
+    </div>
+    <div class="norma-grid" id="norma-grid"></div>
+  </div>
+
+  <div class="charts-row">
+    <div class="sec">
+      <div class="stit"><svg viewBox="0 0 20 20"><path d="M3 15l4-6 4 3 4-5 3 2"/></svg>dB(A) en tiempo real — planta</div>
+      <div class="leg">
+        <span><div class="leg-sq" style="background:#1D9E75"></div>Nivel medido</span>
+        <span><div class="leg-ln"></div>Límite DS 38</span>
+      </div>
+      <div class="cw"><canvas id="lineChart" role="img" aria-label="Variación de dB(A) en tiempo real con línea de límite DS 38">Variación dB(A) en tiempo real</canvas></div>
+    </div>
+    <div class="sec">
+      <div class="stit"><svg viewBox="0 0 20 20"><rect x="3" y="10" width="3" height="7"/><rect x="8.5" y="6" width="3" height="11"/><rect x="14" y="3" width="3" height="14"/></svg>dB(A) por área de proceso</div>
+      <div class="leg">
+        <span><div class="leg-sq" style="background:#1D9E75"></div>Normal</span>
+        <span><div class="leg-sq" style="background:#EF9F27"></div>En límite</span>
+        <span><div class="leg-sq" style="background:#E24B4A"></div>Excede</span>
+      </div>
+      <div class="cw"><canvas id="barChart" role="img" aria-label="Comparación de dB(A) entre áreas de proceso pesquero">dB(A) por área</canvas></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stit"><svg viewBox="0 0 20 20"><rect x="2" y="5" width="16" height="12" rx="1"/><path d="M6 5V4a2 2 0 014 0v1"/></svg>Sensores IoT — registro de dispositivos Nutrisco</div>
+    <div class="tw">
+      <table>
+        <colgroup>
+          <col style="width:70px"><col style="width:115px"><col style="width:95px">
+          <col style="width:62px"><col style="width:60px"><col style="width:58px">
+          <col style="width:58px"><col style="width:52px"><col style="width:88px">
+        </colgroup>
+        <thead><tr>
+          <th>ID sensor</th><th>Área / proceso</th><th>Zona DS 38</th>
+          <th>Estado</th><th>dB(A)</th><th>Límite</th>
+          <th>Batería</th><th>Señal</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="dev-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="right">
+
+  <div class="sec">
+    <div class="stit">Nivel actual — DS 38</div>
+    <div class="gauge-w">
+      <svg class="g-svg" viewBox="0 0 140 80">
+        <path d="M14 74 A54 54 0 0 1 126 74" fill="none" stroke="#DDE4EE" stroke-width="12" stroke-linecap="round"/>
+        <path id="g-arc" d="M14 74 A54 54 0 0 1 126 74" fill="none" stroke="#1D9E75" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 172"/>
+        <text x="70" y="70" text-anchor="middle" id="g-val" font-size="19" font-weight="500" fill="#1A2332">74</text>
+        <text x="70" y="80" text-anchor="middle" font-size="8.5" fill="#64748B">dB(A)</text>
+      </svg>
+      <div class="g-lbl" id="g-lbl" style="color:#1D9E75">Normal</div>
+      <div class="g-lim">Límite DS38: <strong id="g-lim-val">75 dB(A)</strong></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stit"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>Red IoT — nodos activos</div>
+    <div class="nodes" id="nodes-list"></div>
+    <div class="flow">
+      <svg width="100%" height="16" style="position:absolute"><line x1="5%" y1="8" x2="90%" y2="8" stroke="#DDE4EE" stroke-width="1" stroke-dasharray="4 3"/></svg>
+      <div class="fdot" style="animation-delay:0s"></div>
+      <div class="fdot" style="animation-delay:.75s"></div>
+      <div class="fdot" style="animation-delay:1.5s"></div>
+      <span style="font-size:10px;color:var(--tm);position:relative;z-index:1">nube IoT</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="stit"><svg viewBox="0 0 20 20"><path d="M10 3v1m0 12v1M3 10h1m12 0h1"/><circle cx="10" cy="10" r="3"/></svg>Alertas DS 38 — Nutrisco</div>
+    <div class="alerts" id="alerts-list"></div>
+  </div>
+
+  <div class="sec">
+    <div class="stit">Reportes y análisis</div>
+    <div class="tab-bar">
+      <span class="tab on">Diario</span>
+      <span class="tab">Semanal</span>
+      <span class="tab">Mensual</span>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="bsm" style="flex:1">PDF</button>
+      <button class="bsm" style="flex:1">Excel</button>
+    </div>
+    <div class="pred">
+      <div class="pred-t">Predicción IA — próx. 2 h</div>
+      <div style="font-size:11px;color:var(--tx);line-height:1.8">
+        Nivel estimado: <strong id="pred-db">76</strong> dB(A)<br>
+        Tendencia: <span id="pred-trend" style="color:#854F0B">↑ en aumento</span><br>
+        Área crítica: <span style="color:#A32D2D">Sala de máquinas</span>
+      </div>
+    </div>
+    <div class="norm-box">
+      <strong>DS 38/2011 — MMA Chile</strong><br>
+      Norma de emisión de ruido. Límites según uso de suelo y horario. Aplica a fuentes fijas industriales como plantas pesqueras.
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const ZONAS = {
+  industrial:     {label:'Industrial',        diurno:75, nocturno:65},
+  mixto_ind:      {label:'Mixto industrial',  diurno:70, nocturno:60},
+  mixto_com:      {label:'Mixto comercial',   diurno:65, nocturno:55},
+  residencial:    {label:'Mixto residencial', diurno:60, nocturno:50},
+  zona_especial:  {label:'Zona especial',     diurno:45, nocturno:35},
+};
+
+const NORMA_AREAS = [
+  {key:'industrial',    name:'Planta principal',      desc:'Maquinaria pesada, compresores'},
+  {key:'industrial',    name:'Sala de máquinas',      desc:'Motores y generadores'},
+  {key:'mixto_ind',     name:'Patio de descarga',     desc:'Maniobras de embarcaciones'},
+  {key:'mixto_ind',     name:'Línea de proceso',      desc:'Corte, cocción y embalaje'},
+  {key:'mixto_com',     name:'Zona administrativa',   desc:'Oficinas y laboratorio'},
+  {key:'residencial',   name:'Perímetro perimetral',  desc:'Colindante con viviendas'},
+];
+
+const devices = [
+  {id:'NTR-001',area:'Sala de máquinas',    zona:'industrial',  active:true, db:78, batt:82, signal:3},
+  {id:'NTR-002',area:'Compresores',         zona:'industrial',  active:true, db:73, batt:67, signal:3},
+  {id:'NTR-003',area:'Línea de proceso A',  zona:'mixto_ind',   active:true, db:69, batt:54, signal:2},
+  {id:'NTR-004',area:'Línea de proceso B',  zona:'mixto_ind',   active:true, db:66, batt:88, signal:3},
+  {id:'NTR-005',area:'Patio de descarga',   zona:'mixto_ind',   active:true, db:71, batt:41, signal:2},
+  {id:'NTR-006',area:'Cámara frigorífica',  zona:'industrial',  active:true, db:62, batt:95, signal:3},
+  {id:'NTR-007',area:'Zona administrativa', zona:'mixto_com',   active:true, db:57, batt:73, signal:2},
+  {id:'NTR-008',area:'Borde perimetral N',  zona:'residencial', active:true, db:58, batt:60, signal:2},
+  {id:'NTR-009',area:'Borde perimetral S',  zona:'residencial', active:true, db:55, batt:44, signal:1},
+  {id:'NTR-010',area:'Muelle embarcadero',  zona:'mixto_ind',   active:false,db:0,  batt:15, signal:0},
+  {id:'NTR-011',area:'Caldera principal',   zona:'industrial',  active:false,db:0,  batt:8,  signal:0},
+];
+
+let horario = 'diurno';
+
+function getLimit(zona){return ZONAS[zona]?.[horario]||70;}
+
+function dbStatus(db,lim){
+  const d=db-lim;
+  if(d>3) return{lbl:'Excede norma',cls:'br',col:'#E24B4A'};
+  if(d>0) return{lbl:'Supera límite',cls:'br',col:'#E24B4A'};
+  if(d>-5)return{lbl:'En límite',   cls:'by',col:'#EF9F27'};
+  return       {lbl:'Normal',       cls:'bg',col:'#1D9E75'};
+}
+
+function setHorario(h){
+  horario=h;
+  document.getElementById('btn-d').className='htb'+(h==='diurno'?' on':'');
+  document.getElementById('btn-n').className='htb'+(h==='nocturno'?' on':'');
+  updateAll();
+}
+
+function renderNormaGrid(){
+  const el=document.getElementById('norma-grid');
+  el.innerHTML=NORMA_AREAS.map(a=>{
+    const lim=ZONAS[a.key][horario];
+    const sns=devices.filter(d=>d.active&&d.zona===a.key);
+    const avg=sns.length?Math.round(sns.reduce((s,d)=>s+d.db,0)/sns.length):0;
+    const pct=sns.length?Math.min(100,Math.round(avg/lim*100)):0;
+    const col=pct>100?'#E24B4A':pct>90?'#EF9F27':'#1D9E75';
+    const comply=sns.length?(sns.every(d=>d.db<=lim)?'Cumple':'Excede'):'Sin datos';
+    const complyCol=comply==='Cumple'?'#27500A':comply==='Excede'?'#791F1F':'#64748B';
+    return`<div class="nz">
+      <div class="nz-name">${a.name}</div>
+      <div class="nz-row"><span class="nz-lbl">Zona</span><span class="nz-val" style="color:var(--teal)">${ZONAS[a.key].label}</span></div>
+      <div class="nz-row"><span class="nz-lbl">Límite ${horario}</span><span class="nz-val">${lim} dB(A)</span></div>
+      <div class="nz-row"><span class="nz-lbl">Promedio</span><span class="nz-val" style="color:${col}">${sns.length?avg+'  dB':'--'}</span></div>
+      <div class="nz-bar"><div class="nz-fill" style="width:${pct}%;background:${col}"></div></div>
+      <div class="nz-st"><div class="nz-dot" style="background:${complyCol}"></div><span style="color:${complyCol}">${comply}</span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderNodes(){
+  const el=document.getElementById('nodes-list');
+  el.innerHTML=devices.slice(0,7).map(d=>{
+    const lim=getLimit(d.zona);
+    const st=dbStatus(d.db,lim);
+    const sc=['s0','s1','s2','s3'][d.signal]||'s0';
+    return`<div class="nr">
+      <div class="ns ${d.active?'on':'off'}"></div>
+      <div class="ni2"><div class="nn">${d.id}</div><div class="nd">${d.area}</div></div>
+      <div class="ndb" style="color:${d.active?st.col:'#94a3b8'}">${d.active?d.db:' -- '}</div>
+      <div class="sig ${sc}"><span style="height:5px"></span><span style="height:9px"></span><span style="height:13px"></span></div>
+    </div>`;
+  }).join('');
+}
+
+function renderAlerts(){
+  const el=document.getElementById('alerts-list');
+  const items=[];
+  devices.forEach(d=>{
+    if(!d.active){items.push({t:'cr',txt:`${d.id} desconectado — ${d.area}`});return;}
+    const lim=getLimit(d.zona);
+    if(d.db>lim)items.push({t:'cr',txt:`${d.id} excede DS 38: ${d.db} dB(A) (lím. ${lim})`});
+    else if(d.db>lim-5)items.push({t:'wr',txt:`${d.id} cerca del límite: ${d.db}/${lim} dB(A)`});
+    if(d.batt<20)items.push({t:'wr',txt:`Batería crítica ${d.id}: ${d.batt}%`});
+  });
+  items.push({t:'ok',txt:'NTR-006 cámara frigorífica: cumple DS 38'});
+  el.innerHTML=items.slice(0,8).map(a=>`
+    <div class="ai ${a.t}"><div class="at">${a.txt}</div></div>`).join('');
+}
+
+function renderTable(){
+  const tb=document.getElementById('dev-tbody');
+  tb.innerHTML=devices.map(d=>{
+    const lim=getLimit(d.zona);
+    const st=dbStatus(d.db,lim);
+    const bc=d.batt>60?'#1D9E75':d.batt>25?'#EF9F27':'#E24B4A';
+    const sig=['--','Baja','Media','Alta'][d.signal];
+    const zn=ZONAS[d.zona]?.label||d.zona;
+    return`<tr>
+      <td><strong>${d.id}</strong></td>
+      <td title="${d.area}">${d.area}</td>
+      <td title="${zn}" style="color:var(--tm)">${zn}</td>
+      <td><span class="badge ${d.active?'bg':'br'}">${d.active?'Activo':'Inactivo'}</span></td>
+      <td style="color:${d.active?st.col:'#94a3b8'};font-weight:500">${d.active?d.db+' dB':'--'}</td>
+      <td style="color:var(--tm)">${lim} dB</td>
+      <td><div class="bat"><div class="bf" style="width:${d.batt}%;background:${bc}"></div></div> ${d.batt}%</td>
+      <td>${sig}</td>
+      <td><button class="bsm">Detalle</button> <button class="bsm">Conf.</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function updateGauge(db){
+  const lim=getLimit(devices[0].zona);
+  const st=dbStatus(db,lim);
+  const total=172; const frac=Math.min(db,120)/120;
+  const arc=document.getElementById('g-arc');
+  arc.setAttribute('stroke-dasharray',`${(frac*total).toFixed(1)} ${total}`);
+  arc.setAttribute('stroke',st.col);
+  document.getElementById('g-val').textContent=db;
+  document.getElementById('g-lbl').textContent=st.lbl;
+  document.getElementById('g-lbl').style.color=st.col;
+  document.getElementById('g-lim-val').textContent=lim+' dB(A)';
+}
+
+function updateMetrics(){
+  const db=devices[0].db;
+  const lim=getLimit(devices[0].zona);
+  const st=dbStatus(db,lim);
+  const exc=devices.filter(d=>d.active&&d.db>getLimit(d.zona)).length;
+  const actCnt=devices.filter(d=>d.active).length;
+  document.getElementById('m-db').textContent=db;
+  const sb=document.getElementById('m-st-badge');
+  sb.textContent=st.lbl; sb.className='badge '+st.cls;
+  document.getElementById('m-lim').textContent=lim;
+  document.getElementById('m-lim-sub').textContent=ZONAS[devices[0].zona].label;
+  document.getElementById('m-exc').textContent=exc;
+  document.getElementById('m-sns').textContent=actCnt;
+  document.getElementById('m-alr').textContent=devices.filter(d=>d.active&&d.db>getLimit(d.zona)-3).length;
+}
+
+const lineLabels=Array.from({length:20},(_,i)=>i+'m');
+const lineData=Array.from({length:20},()=>Math.floor(62+Math.random()*20));
+let lc,bc2;
+
+function initCharts(){
+  const lim=getLimit(devices[0].zona);
+  lc=new Chart(document.getElementById('lineChart'),{
+    type:'line',
+    data:{labels:lineLabels,datasets:[
+      {label:'dB(A)',data:[...lineData],borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,.08)',fill:true,tension:.4,pointRadius:2,borderWidth:2,pointBackgroundColor:'#1D9E75'},
+      {label:'Límite DS38',data:Array(20).fill(lim),borderColor:'#E24B4A',borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#94a3b8',font:{size:9}},grid:{color:'rgba(0,0,0,0.04)'}},
+        y:{min:35,max:100,ticks:{color:'#94a3b8',font:{size:9}},grid:{color:'rgba(0,0,0,0.04)'}}
+      }
+    }
+  });
+
+  const actDev=devices.filter(d=>d.active);
+  bc2=new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{labels:actDev.map(d=>d.id.replace('NTR-','N')),datasets:[
+      {label:'dB(A)',data:actDev.map(d=>d.db),
+        backgroundColor:actDev.map(d=>dbStatus(d.db,getLimit(d.zona)).col+'BB'),
+        borderRadius:4,borderWidth:0},
+      {label:'Límite',data:actDev.map(d=>getLimit(d.zona)),
+        type:'line',borderColor:'#E24B4A',borderWidth:1.5,borderDash:[5,4],pointRadius:0,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#94a3b8',font:{size:9}},grid:{color:'transparent'}},
+        y:{min:0,max:100,ticks:{color:'#94a3b8',font:{size:9}},grid:{color:'rgba(0,0,0,0.04)'}}
+      }
+    }
+  });
+}
+
+function updateAll(){
+  renderNormaGrid(); renderNodes(); renderAlerts(); renderTable();
+  updateMetrics(); updateGauge(devices[0].db);
+  if(lc&&bc2){
+    const lim=getLimit(devices[0].zona);
+    lc.data.datasets[1].data=Array(20).fill(lim);
+    lc.update('none');
+    const act=devices.filter(d=>d.active);
+    bc2.data.datasets[0].data=act.map(d=>d.db);
+    bc2.data.datasets[0].backgroundColor=act.map(d=>dbStatus(d.db,getLimit(d.zona)).col+'BB');
+    bc2.data.datasets[1].data=act.map(d=>getLimit(d.zona));
+    bc2.update('none');
+  }
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');});
+});
+
+let tick=0;
+function live(){
+  tick++;
+  const ndb=Math.floor(60+Math.random()*25);
+  devices[0].db=ndb;
+  lc.data.datasets[0].data.push(ndb);
+  lc.data.datasets[0].data.shift();
+  lc.update('none');
+  if(tick%3===0){
+    devices.forEach(d=>{if(d.active)d.db=Math.max(42,Math.min(90,d.db+Math.floor((Math.random()-.42)*7)));});
+    const act=devices.filter(d=>d.active);
+    bc2.data.datasets[0].data=act.map(d=>d.db);
+    bc2.data.datasets[0].backgroundColor=act.map(d=>dbStatus(d.db,getLimit(d.zona)).col+'BB');
+    bc2.update('none');
+    updateAll();
+  } else {
+    updateMetrics(); updateGauge(devices[0].db);
+  }
+  const avg=Math.round(devices.filter(d=>d.active).reduce((s,d)=>s+d.db,0)/devices.filter(d=>d.active).length);
+  document.getElementById('pred-db').textContent=Math.round(avg+Math.random()*5-1);
+}
+
+initCharts(); updateAll();
+setInterval(live,1500);
+</script>
